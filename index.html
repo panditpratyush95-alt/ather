@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PY App Directory</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #f1f5f9;
+}
+
+header {
+    padding: 30px 8%;
+    background: #101a2c;
+    border-bottom: 1px solid #26354d;
+}
+
+header h1 {
+    margin: 0;
+    color: #58a6ff;
+}
+
+header p { color: #9aabc2; }
+
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+button, input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #34445d;
+    font-size: 14px;
+}
+
+button {
+    background: #1769d2;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover { background: #2582f5; }
+
+input {
+    width: 100%;
+    background: #101a2c;
+    color: white;
+    margin: 6px 0 14px;
+}
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.app {
+    background: #111c30;
+    border: 1px solid #293b56;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.app h2 { margin-top: 0; }
+
+.app p { color: #a7b5c9; }
+
+.app a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 16px;
+    background: #1769d2;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.app a:hover { background: #2582f5; }
+
+#adminPanel {
+    display: none;
+    background: #111c30;
+    border: 1px solid #34445d;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+#message {
+    color: #7dd3fc;
+    margin: 12px 0;
+}
+
+.delete {
+    background: #a52b37;
+    margin-left: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #7789a3;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PY App Directory</h1>
+    <p>Discover applications built by PY.</p>
+</header>
+
+<main>
+
+    <div class="toolbar">
+        <button onclick="login()">Authenticate with Windows Hello</button>
+        <button onclick="registerPasskey()">Register Passkey</button>
+        <button onclick="logout()">Lock Admin</button>
+    </div>
+
+    <p id="message">Public application directory</p>
+
+    <section id="adminPanel">
+        <h2>Add an application</h2>
+
+        <label>Application name</label>
+        <input id="appName" placeholder="My Application">
+
+        <label>Description</label>
+        <input id="appDescription" placeholder="Describe your application">
+
+        <label>Website URL</label>
+        <input id="appUrl" type="url" placeholder="https://example.com">
+
+        <button onclick="addApp()">Add Application</button>
+    </section>
+
+    <section class="apps" id="appList"></section>
+
+</main>
+
+<footer>
+    PY App Directory
+</footer>
+
+<script>
+// Public applications.
+// Edit this list to publish applications to everyone.
+
+const publicApps = [
+    {
+        name: "Example Application",
+        description: "An example website application.",
+        url: "https://example.com"
+    }
+];
+
+const STORAGE_KEY = "py_directory_apps";
+const CREDENTIAL_KEY = "py_directory_passkey";
+
+let authenticated = false;
+
+function getApps() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : publicApps;
+    } catch {
+        return publicApps;
+    }
+}
+
+function renderApps() {
+    const apps = getApps();
+    const container = document.getElementById("appList");
+
+    container.innerHTML = "";
+
+    apps.forEach((app, index) => {
+        const card = document.createElement("article");
+        card.className = "app";
+
+        const name = document.createElement("h2");
+        name.textContent = app.name;
+
+        const description = document.createElement("p");
+        description.textContent = app.description;
+
+        const link = document.createElement("a");
+        link.textContent = "Open Website";
+        link.href = app.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        card.append(name, description, link);
+
+        if (authenticated) {
+            const remove = document.createElement("button");
+            remove.className = "delete";
+            remove.textContent = "Delete";
+
+            remove.onclick = () => {
+                const updated = getApps();
+                updated.splice(index, 1);
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(updated)
+                );
+                renderApps();
+            };
+
+            card.appendChild(remove);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+function setMessage(message) {
+    document.getElementById("message").textContent = message;
+}
+
+function base64url(bytes) {
+    let binary = "";
+    bytes.forEach(byte => binary += String.fromCharCode(byte));
+
+    return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+}
+
+function decodeBase64url(value) {
+    const padded = value.replace(/-/g, "+")
+        .replace(/_/g, "/")
+        .padEnd(Math.ceil(value.length / 4) * 4, "=");
+
+    return Uint8Array.from(
+        atob(padded),
+        character => character.charCodeAt(0)
+    );
+}
+
+function randomChallenge() {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return bytes;
+}
+
+async function registerPasskey() {
+    try {
+        if (!window.PublicKeyCredential) {
+            throw new Error("Passkeys are not supported in this browser.");
+        }
+
+        const credential = await navigator.credentials.create({
+            publicKey: {
+                challenge: randomChallenge(),
+                rp: {
+                    name: "PY App Directory",
+                    id: location.hostname
+                },
+                user: {
+                    id: randomChallenge(),
+                    name: "PY Owner",
+                    displayName: "PY Administrator"
+                },
+                pubKeyCredParams: [
+                    { type: "public-key", alg: -7 },
+                    { type: "public-key", alg: -257 }
+                ],
+                authenticatorSelection: {
+                    authenticatorAttachment: "platform",
+                    userVerification: "required"
+                },
+                timeout: 60000,
+                attestation: "none"
+            }
+        });
+
+        localStorage.setItem(
+            CREDENTIAL_KEY,
+            base64url(new Uint8Array(credential.rawId))
+        );
+
+        setMessage("Passkey registered on this browser/device.");
+    } catch (error) {
+        setMessage("Registration failed: " + error.message);
+    }
+}
+
+async function login() {
+    try {
+        const savedCredential = localStorage.getItem(CREDENTIAL_KEY);
+
+        if (!savedCredential) {
+            setMessage("Register a passkey on this device first.");
+            return;
+        }
+
+        await navigator.credentials.get({
+            publicKey: {
+                challenge: randomChallenge(),
+                allowCredentials: [{
+                    type: "public-key",
+                    id: decodeBase64url(savedCredential)
+                }],
+                userVerification: "required",
+                timeout: 60000
+            }
+        });
+
+        authenticated = true;
+        document.getElementById("adminPanel").style.display = "block";
+        setMessage("Passkey check completed. Admin controls unlocked.");
+        renderApps();
+
+    } catch (error) {
+        authenticated = false;
+        setMessage("Authentication failed: " + error.message);
+    }
+}
+
+function logout() {
+    authenticated = false;
+    document.getElementById("adminPanel").style.display = "none";
+    setMessage("Admin controls locked.");
+    renderApps();
+}
+
+function addApp() {
+    if (!authenticated) {
+        setMessage("Authenticate first.");
+        return;
+    }
+
+    const name = document.getElementById("appName").value.trim();
+    const description =
+        document.getElementById("appDescription").value.trim();
+    const url = document.getElementById("appUrl").value.trim();
+
+    try {
+        const parsed = new URL(url);
+
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+            throw new Error("Only HTTP and HTTPS website URLs are allowed.");
+        }
+    } catch {
+        setMessage("Enter a valid website URL.");
+        return;
+    }
+
+    if (!name || !description || !url) {
+        setMessage("Complete all application fields.");
+        return;
+    }
+
+    const apps = getApps();
+    apps.push({ name, description, url });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+
+    document.getElementById("appName").value = "";
+    document.getElementById("appDescription").value = "";
+    document.getElementById("appUrl").value = "";
+
+    setMessage("Application added to this browser.");
+    renderApps();
+}
+
+renderApps();
+</script>
+
+</body>
+</html>
