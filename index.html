@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>ATHER — App Directory</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--text:#f4f7ff;--muted:#9aabc4;--blue:#7196ff;--cyan:#53dce5;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2c55 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.top{height:76px;border-bottom:1px solid #ffffff12;background:#090d18d9;backdrop-filter:blur(18px);display:flex;align-items:center;padding:0 max(5vw,20px);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:.28em;font-size:24px;background:linear-gradient(100deg,#fff,#83a5ff 55%,#58e0e5);color:transparent;background-clip:text}
+.hero{text-align:center;padding:86px 20px 58px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #7196ff55;background:#7196ff12;color:#b6c9ff;padding:7px 13px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.16em}
+.eyebrow i{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;line-height:1.02;margin:22px 0 15px}
+.shine{background:linear-gradient(100deg,#8eacff,#58dfe7);background-clip:text;color:transparent}.intro{color:var(--muted);max-width:580px;margin:0 auto 28px;font-size:16px}
+.searchbox{display:flex;max-width:570px;margin:auto;padding:6px;background:#121d30;border:1px solid #ffffff19;border-radius:14px}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:12px 14px}
+.btn{border:1px solid var(--line);background:#17243a;color:var(--text);padding:10px 15px;border-radius:10px;font-weight:650}.btn:hover{border-color:var(--blue)}.btn.primary{border:0;background:linear-gradient(110deg,#527cff,#367ce9)}.btn.subtle{background:transparent}.btn.danger{background:#4a202d;border-color:#713442}
+.wrap{max-width:1120px;margin:auto;padding:28px 24px 80px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}.sectionhead h2{font-size:24px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:17px}.card{background:linear-gradient(145deg,#142039,#101827);border:1px solid #ffffff12;border-radius:17px;padding:21px;min-height:220px;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#7196ff77;box-shadow:0 18px 45px #0004}
+.appicon{width:49px;height:49px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#294b91,#172d4d);color:#d9e5ff;font-size:22px;font-weight:800;margin-bottom:17px}.card h3{margin:0 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.cardbottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:20px}.open{color:#b9ccff;text-decoration:none;font-size:13px;font-weight:750}.open:hover{color:white}.cardactions{display:flex;gap:6px}.smallbtn{font-size:12px;padding:7px 10px}.empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed #ffffff25;border-radius:16px;color:var(--muted)}
+.admin{display:none;margin:0 0 35px;padding:24px;border:1px solid #7196ff55;background:linear-gradient(140deg,#152440,#101827);border-radius:17px}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.admin h2{margin:0;font-size:20px}.admin small,.notice{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;color:#c1cce0;margin:10px 0 6px}.field input,.field textarea,.modal input{width:100%;border:1px solid #ffffff1c;background:#0b1322;color:white;border-radius:9px;padding:12px;outline:none}.field input:focus,.field textarea:focus,.modal input:focus{border-color:#7196ff}.field textarea{min-height:76px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.notice{font-size:12px;margin-top:14px}.status{margin:20px auto 0;text-align:center;color:var(--cyan);font-size:13px;min-height:20px}
+.foot{border-top:1px solid #ffffff12;text-align:center;padding:30px;color:#7789a5;font-size:12px}.foot b{color:#dfe8ff;letter-spacing:.3em}.discover{display:inline-block;margin-top:12px;color:#a9c1ff;text-decoration:none;font-weight:700}.discover:hover{color:white;text-decoration:underline}
+.modalback{display:none;position:fixed;inset:0;background:#02050bcc;backdrop-filter:blur(8px);z-index:20;align-items:center;justify-content:center;padding:18px}.modal{width:min(480px,100%);background:#121d30;border:1px solid #ffffff20;border-radius:18px;padding:25px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.warning{color:#f1c982!important}.hidden{display:none!important}
+@media(max-width:620px){.top{height:66px;padding:0 16px}.brand{font-size:20px}.hero{padding:65px 18px 45px}.wrap{padding:24px 16px 60px}.sectionhead{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.adminhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">ATHER</div></header>
+<section class="hero">
+<span class="eyebrow"><i></i> THE ATHER COLLECTION</span>
+<h1>Websites worth<br><span class="shine">discovering.</span></h1>
+<p class="intro">A curated directory of applications and digital experiences. Find an app and open it directly in your browser.</p>
+<div class="searchbox"><input id="search" type="search" placeholder="Search applications…" autocomplete="off"><button class="btn primary" id="searchBtn">Search</button></div>
+</section>
+<main class="wrap">
+<section class="admin" id="adminPanel">
+<div class="adminhead"><div><h2>Application manager</h2><small>Add, edit and publish applications to GitHub Pages.</small></div><span class="eyebrow">OWNER CONTROLS</span></div>
+<div class="formgrid">
+<div class="field"><label for="appName">Application name</label><input id="appName" maxlength="60" placeholder="e.g. PY Studio"></div>
+<div class="field"><label for="appUrl">Website URL</label><input id="appUrl" type="url" placeholder="https://example.com"></div>
+<div class="field full"><label for="appDescription">Description</label><textarea id="appDescription" maxlength="240" placeholder="What does this website do?"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" id="saveBtn">Add application</button><button class="btn" id="cancelEditBtn" hidden>Cancel edit</button><button class="btn" id="publishBtn">Publish to GitHub</button></div>
+<p class="notice">Changes appear here immediately. Publishing sends the updated list to GitHub Actions, which commits apps.json. A fine-grained GitHub token is requested when you publish and is not saved by this page.</p>
+</section>
+<div class="sectionhead"><div><h2>Explore applications</h2><p>Discover the ATHER collection.</p></div><span class="count" id="count">Loading…</span></div>
+<section class="grid" id="appGrid"></section><div class="status" id="status" role="status" aria-live="polite">Welcome to ATHER.</div>
+</main>
+<footer class="foot"><b>ATHER</b><div style="margin-top:9px">Explore · Discover · Experience</div><a href="#" class="discover" id="discoverLink">Discover</a></footer>
+<div class="modalback" id="tokenModal"><div class="modal">
+<h2>Publish to GitHub</h2><p>A fine-grained personal access token is needed to trigger the GitHub Actions workflow. Use a token limited to this repository with <b>Actions: Read and write</b> permission.</p>
+<p class="warning">The token is used for this request only. Do not paste it into a public or shared computer.</p>
+<label for="githubToken">GitHub token</label><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…">
+<div class="modalactions"><button class="btn" id="cancelPublishBtn">Cancel</button><button class="btn primary" id="confirmPublishBtn">Trigger publishing</button></div>
+</div></div>
+<script>
+const OWNER="panditpratyush95-alt", REPO="ather", BRANCH="main", WORKFLOW="publish-apps.yml";
+let apps=[], editingIndex=-1, ownerMode=false;
+const $=id=>document.getElementById(id);
+const status=message=>$("status").textContent=message;
+function validApp(app){if(!app||typeof app.name!=="string"||typeof app.description!=="string"||typeof app.url!=="string")return false;try{const u=new URL(app.url);return ["https:","http:"].includes(u.protocol)}catch{return false}}
+async function loadApps(){status("Loading applications…");try{const url=new URL("apps.json",document.baseURI);url.searchParams.set("_",Date.now());const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error(`apps.json returned HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data))throw Error("apps.json must be a JSON array");apps=data.filter(validApp);render();status(`Loaded ${apps.length} applications.`)}catch(error){apps=[];render();status(`Could not load apps.json: ${error.message}`);console.error(error)}}
+function render(){const query=$("search").value.trim().toLowerCase();const shown=apps.map((app,index)=>({...app,_index:index})).filter(a=>(a.name+" "+a.description).toLowerCase().includes(query));$("count").textContent=`${shown.length} application${shown.length===1?"":"s"}`;const grid=$("appGrid");grid.replaceChildren();if(!shown.length){const e=document.createElement("div");e.className="empty";e.textContent=apps.length?"No matching applications.":"No applications have been published yet.";grid.append(e);return}
+shown.forEach(app=>{const card=document.createElement("article");card.className="card";const icon=document.createElement("div");icon.className="appicon";icon.textContent=app.name.trim().charAt(0).toUpperCase();const h=document.createElement("h3");h.textContent=app.name;const p=document.createElement("p");p.textContent=app.description;const bottom=document.createElement("div");bottom.className="cardbottom";const link=document.createElement("a");link.className="open";link.href=app.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open website ↗";bottom.append(link);if(ownerMode){const actions=document.createElement("div");actions.className="cardactions";const edit=document.createElement("button");edit.className="btn smallbtn";edit.textContent="Edit";edit.onclick=()=>beginEdit(app._index);const del=document.createElement("button");del.className="btn danger smallbtn";del.textContent="Delete";del.onclick=()=>deleteApp(app._index);actions.append(edit,del);bottom.append(actions)}card.append(icon,h,p,bottom);grid.append(card)})}
+function beginEdit(index){const a=apps[index];if(!a)return;editingIndex=index;$("appName").value=a.name;$("appDescription").value=a.description;$("appUrl").value=a.url;$("saveBtn").textContent="Save changes";$("cancelEditBtn").hidden=false;$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});status(`Editing ${a.name}.`)}
+function cancelEdit(){editingIndex=-1;$("appName").value=$("appDescription").value=$("appUrl").value="";$("saveBtn").textContent="Add application";$("cancelEditBtn").hidden=true}
+function saveApp(){const name=$("appName").value.trim(),description=$("appDescription").value.trim(),rawUrl=$("appUrl").value.trim();let url;try{url=new URL(rawUrl);if(!["https:","http:"].includes(url.protocol))throw Error()}catch{status("Enter a valid http:// or https:// website URL.");return}if(!name||!description){status("Enter an application name and description.");return}const app={name,description,url:url.href};if(editingIndex>=0){apps[editingIndex]=app;status("Application updated locally. Publish to save it to GitHub.")}else{apps.push(app);status("Application added locally. Publish to save it to GitHub.")}cancelEdit();render()}
+function deleteApp(index){if(!Number.isInteger(index)||!apps[index])return;if(!confirm(`Delete "${apps[index].name}"?`))return;apps.splice(index,1);if(editingIndex===index)cancelEdit();render();status("Application deleted locally. Publish to save the change to GitHub.")}
+function openOwner(){ownerMode=!ownerMode;$("adminPanel").style.display=ownerMode?"block":"none";$("discoverLink").textContent=ownerMode?"Close manager":"Discover";if(!ownerMode)cancelEdit();render();if(ownerMode){$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});status("Application manager opened. GitHub token is required to publish.")}else status("Application manager closed.")}
+function openTokenModal(){$("tokenModal").style.display="flex";$("githubToken").value="";$("githubToken").focus()}
+function closeTokenModal(){$("tokenModal").style.display="none";$("githubToken").value=""}
+function toBase64Utf8(str){const bytes=new TextEncoder().encode(str);let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
+async function publish(){const token=$("githubToken").value.trim();if(!token){status("Enter your GitHub token.");return}const payload={ref:BRANCH,inputs:{apps_json_base64:toBase64Utf8(JSON.stringify(apps,null,2))}};$("confirmPublishBtn").disabled=true;$("confirmPublishBtn").textContent="Sending…";try{const response=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,{method:"POST",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify(payload)});if(response.status!==204){let detail="";try{const data=await response.json();detail=data.message||JSON.stringify(data)}catch{}throw Error(`GitHub API returned ${response.status}${detail?": "+detail:""}`)}closeTokenModal();status("Publishing workflow started. GitHub Actions will update apps.json shortly.");}catch(error){status(`Publishing failed: ${error.message}`);console.error(error)}finally{$("confirmPublishBtn").disabled=false;$("confirmPublishBtn").textContent="Trigger publishing"}}
+$("search").addEventListener("input",render);$("searchBtn").onclick=render;$("saveBtn").onclick=saveApp;$("cancelEditBtn").onclick=cancelEdit;$("discoverLink").onclick=e=>{e.preventDefault();openOwner()};$("publishBtn").onclick=openTokenModal;$("cancelPublishBtn").onclick=closeTokenModal;$("confirmPublishBtn").onclick=publish;
+loadApps();
+</script>
+</body></html>
