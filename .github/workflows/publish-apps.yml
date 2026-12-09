@@ -1,0 +1,61 @@
+name: Publish ATHER applications
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps_json_base64:
+        description: Base64-encoded apps.json content supplied by ATHER
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ather-apps-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Validate and write apps.json
+        env:
+          APPS_JSON_BASE64: ${{ inputs.apps_json_base64 }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const raw = Buffer.from(process.env.APPS_JSON_BASE64, 'base64').toString('utf8');
+          const apps = JSON.parse(raw);
+          if (!Array.isArray(apps)) throw new Error('Expected a JSON array.');
+          for (const [i, app] of apps.entries()) {
+            if (!app || typeof app.name !== 'string' ||
+                typeof app.description !== 'string' ||
+                typeof app.url !== 'string') {
+              throw new Error(`Invalid application at index ${i}.`);
+            }
+            const url = new URL(app.url);
+            if (!['https:', 'http:'].includes(url.protocol)) {
+              throw new Error(`Invalid URL at index ${i}.`);
+            }
+          }
+          fs.writeFileSync('apps.json', JSON.stringify(apps, null, 2) + '\n');
+          NODE
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          if git diff --cached --quiet; then
+            echo "No apps.json changes to publish."
+          else
+            git commit -m "Update ATHER applications"
+            git push origin HEAD:main
+          fi
