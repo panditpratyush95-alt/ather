@@ -1,37 +1,57 @@
 [
   {
     "name": "py v 21.06.04",
-    "description": "Your all-in-one AI assistant for productivity, coding, research, and automation.",
+    "description": "A collection of Python-powered tools and applications.",
     "url": "https://panditpratyush95-alt.github.io/zen_bear_os/"
   },
   {
     "name": "random name generator",
-    "description": "Generate unique names by combining short, random words.",
+    "description": "Generate creative random names using simple word combinations.",
     "url": "https://panditpratyush95-alt.github.io/black_hunter_portal/"
   },
   {
     "name": "py ts",
-    "description": "View the Terms of Service for py.",
+    "description": "Useful tools and resources from the Py collection.",
     "url": "https://panditpratyush95-alt.github.io/leo_crow_max/"
   },
   {
     "name": "py pp",
-    "description": "Read the Privacy Policy for py and learn how your data is handled.",
+    "description": "Privacy policy and related information for Py.",
     "url": "https://panditpratyush95-alt.github.io/tor_dog_sync/"
   },
   {
     "name": "simple apps",
-    "description": "A collection of lightweight, useful web applications for everyday tasks.",
+    "description": "A collection of lightweight and practical applications.",
     "url": "https://panditpratyush95-alt.github.io/axl_hare_net/"
   },
   {
     "name": "Ather",
-    "description": "A central hub to discover and launch your published web applications.",
+    "description": "A central hub to discover and launch applications.",
     "url": "https://panditpratyush95-alt.github.io/ather/"
   },
   {
     "name": "automation agent",
-    "description": "An AI-powered agent that automates tasks using tools, memory, and intelligent workflows.",
+    "description": "An automation assistant designed to simplify repetitive tasks.",
     "url": "https://panditpratyush95-alt.github.io/probable-succotash/"
+  },
+  {
+    "name": "jarvis v1",
+    "description": "Jarvis v1 application and website.",
+    "url": "https://panditpratyush95-alt.github.io/ony_hare_arc/"
+  },
+  {
+    "name": "jarvis v2",
+    "description": "Jarvis v2 application and website.",
+    "url": "https://panditpratyush95-alt.github.io/ion_rat_ion/"
+  },
+  {
+    "name": "Jarvis v5",
+    "description": "Jarvis v5 application and website.",
+    "url": "https://panditpratyush95-alt.github.io/ant_frog_jet/"
+  },
+  {
+    "name": "Jarvis v4",
+    "description": "Jarvis v4 application and website.",
+    "url": "https://panditpratyush95-alt.github.io/ash_puma_chip/"
   }
 ]
